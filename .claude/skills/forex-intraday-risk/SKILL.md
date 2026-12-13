@@ -1,6 +1,6 @@
 ---
 name: forex-intraday-risk
-description: Analyze intraday Forex setups with risk-first entries, ATR-based stops, 1R planning, session filters, and demo-first discipline.
+description: Analyze intraday Forex setups with risk-first entries, ATR-based stops, 1R planning, session filters, and disciplined trader habits.
 ---
 
 # Forex Intraday Risk Skill
@@ -18,7 +18,7 @@ Use this skill for intraday Forex analysis only. It provides structured analysis
    - 15-minute demand/supply or key level
 5. Never increase risk to recover a loss or recommend a position whose stop is wider than necessary for the chosen market structure.
 6. Default to 0.25% of account equity per trade. Allow 0.50% only after a documented profitable demo period and explicit user authorization.
-7. Maximum risk is 1% of account equity per day, 1.5% across open positions, and three trade attempts per direction per day.
+7. Maximum risk is 1% of account equity per day, 1.5% across open positions, and three total trade attempts per day.
 8. No-trade the setup if one or more of these are true:
    - Spread is abnormally wide
    - A tier-1 economic release occurs within 15 minutes
@@ -27,6 +27,16 @@ Use this skill for intraday Forex analysis only. It provides structured analysis
    - Entry, stop, and invalidation levels are ambiguous
 9. Minimum planned reward-to-risk is 1.5R. Prefer 2R or better.
 10. Assume fills may slip. Use worst-case entry, not an optimistic fill.
+
+## Trader habits and process
+
+- **Plan before the session:** Identify the session, relevant higher-timeframe levels, scheduled economic releases, and maximum daily loss before looking for entries.
+- **Be patient and selective:** Take only setups that meet the checklist. A missed trade is better than chasing price or inventing a setup; no-trade is a valid decision.
+- **Control emotions:** Do not trade from fear of missing out, boredom, anger, or urgency. After a loss, pause and reassess; never raise size to win it back.
+- **Respect stops and limits:** Set stop and size before entry. Do not widen a stop, add to a losing trade, or exceed the daily loss limit. Stop for the day after a 1% loss, two consecutive losses, or three trade attempts—whichever happens first.
+- **Keep a journal:** Record date/session, pair, setup, entry/stop/target, planned risk, result in R, chart context, whether rules were followed, and a short note on decision quality. Do not judge a process from one trade's profit or loss.
+- **Review objectively:** Regularly review journal entries for rule adherence, recurring mistakes, and results by setup. Change one rule at a time only when a sufficiently large, consistently recorded sample supports it; validate changes on demo before risking money.
+- **Protect wellbeing:** Do not trade when tired, distracted, distressed, or unable to monitor the position. Take breaks and protect sleep and focus.
 
 ## Setup selection
 
@@ -55,6 +65,7 @@ Before proposing a trade, verify:
 - The 1.5R target is available before the next major level.
 - Slippage and broker fees are considered.
 - Position size is calculated, not guessed.
+- Daily risk and trade-attempt limits have not been reached.
 
 ## Position sizing
 
@@ -83,7 +94,7 @@ Return:
 7. **Targets:** 1R and first realistic objective; minimum 1.5R.
 8. **Size:** Lot quantity and account risk amount, or missing inputs.
 9. **Cancel conditions:** News, spread expansion, or price action invalidating the setup.
-10. **Post-trade rule:** Stop trading after daily 1% loss, two consecutive losses, or three total attempts.
+10. **Discipline check:** Confirm daily loss, consecutive-loss, and trade-attempt limits; recommend no trade if any limit is reached.
 
 ## Guardrails
 
